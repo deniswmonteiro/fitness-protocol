@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js / Build outputs
+.next/
+out/
+build/
+coverage/
+.vercel/
+
+# Generated & Lockfiles
+package-lock.json
+*.tsbuildinfo
+next-env.d.ts
+AGENTS.md
+.husky/
+
+# Local env & OS
+.env*.local
+.DS_Store

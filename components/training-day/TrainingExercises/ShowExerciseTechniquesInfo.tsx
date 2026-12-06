@@ -4,31 +4,35 @@ import QuestionCircleIcon from "@/components/icons/question-circle-icon";
 import styles from "./ShowExerciseTechniquesInfo.module.css";
 
 type IShowExerciseTechniquesInfo = {
-    technique: string,
-    description: string
-}
+  technique: string;
+  description: string;
+};
 
 const ShowExerciseTechniquesInfo = ({ technique, description }: IShowExerciseTechniquesInfo) => {
-    /** Off canvas state */
-    const [showTechniquesDescription, setShowTechniquesDescription] = React.useState(false);
+  /** Off canvas state */
+  const [showTechniquesDescription, setShowTechniquesDescription] = React.useState(false);
 
-    /**  Exercise Techniques Info off canvas */
-    const handleCloseTechniquesDescription = () => setShowTechniquesDescription(false);
-    const handleShowTechniquesDescription = () => setShowTechniquesDescription(true);
+  /**  Exercise Techniques Info off canvas */
+  const handleCloseTechniquesDescription = () => setShowTechniquesDescription(false);
+  const handleShowTechniquesDescription = () => setShowTechniquesDescription(true);
 
-    return (
-        <>
-            <button className={styles.button} onClick={handleShowTechniquesDescription}>
-                <QuestionCircleIcon />
-            </button>
+  return (
+    <>
+      <button
+        className={styles.button}
+        onClick={handleShowTechniquesDescription}>
+        <QuestionCircleIcon />
+      </button>
 
-            {/* Exercise Techniques Info off canvas */}
-            <ExerciseTechniquesInfo technique={technique}
-                description={description}
-                showTechniquesDescription={showTechniquesDescription}
-                handleCloseTechniquesDescription={handleCloseTechniquesDescription} />
-        </>
-    )
-}
+      {/* Exercise Techniques Info off canvas */}
+      <ExerciseTechniquesInfo
+        technique={technique}
+        description={description}
+        showTechniquesDescription={showTechniquesDescription}
+        handleCloseTechniquesDescription={handleCloseTechniquesDescription}
+      />
+    </>
+  );
+};
 
-export default ShowExerciseTechniquesInfo
+export default ShowExerciseTechniquesInfo;

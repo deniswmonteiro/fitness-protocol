@@ -1,5 +1,3 @@
-const trainingPlans = [
-    "Mass Protocol", "Abdomen Boost"
-];
+const trainingPlans = ["Treino de força", "Treino de hipertrofia"];
 
-export default trainingPlans
+export default trainingPlans;

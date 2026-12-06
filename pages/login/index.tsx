@@ -5,32 +5,35 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "../api/auth/[...nextauth]";
 
 const LoginPage = () => {
-    return (
-        <>
-            <Head>
-                <meta name="description" content="Entre com seu e-mail e senha" />
-                <title>Fitness Protocol &bull; Login</title>
-            </Head>
-            <Login />
-        </>
-    )
-}
+  return (
+    <>
+      <Head>
+        <meta
+          name="description"
+          content="Entre com seu e-mail e senha"
+        />
+        <title>Fitness Protocol &bull; Login</title>
+      </Head>
+      <Login />
+    </>
+  );
+};
 
-export const getServerSideProps: GetServerSideProps = async (context) => {
-    const session = await getServerSession(context.req, context.res, authOptions);
+export const getServerSideProps: GetServerSideProps = async context => {
+  const session = await getServerSession(context.req, context.res, authOptions);
 
-    if (session !== null) {
-        return {
-            redirect: {
-                destination: "/",
-                permanent: false
-            }
-        }
-    }
-
+  if (session !== null) {
     return {
-        props: { }
-    }
-}
+      redirect: {
+        destination: "/",
+        permanent: false,
+      },
+    };
+  }
 
-export default LoginPage
+  return {
+    props: {},
+  };
+};
+
+export default LoginPage;

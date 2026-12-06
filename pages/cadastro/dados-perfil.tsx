@@ -3,15 +3,18 @@ import Head from "next/head";
 import React from "react";
 
 const RegisterProfilePage = () => {
-    return (
-        <>
-            <Head>
-                <meta name="description" content="Adicionar os dados de perfil" />
-                <title>Fitness Protocol &bull; Adicionar dados de perfil</title>
-            </Head>
-            <RegisterProfile />
-        </>
-    )
-}
+  return (
+    <>
+      <Head>
+        <meta
+          name="description"
+          content="Adicionar os dados de perfil"
+        />
+        <title>Fitness Protocol &bull; Adicionar dados de perfil</title>
+      </Head>
+      <RegisterProfile />
+    </>
+  );
+};
 
-export default RegisterProfilePage
+export default RegisterProfilePage;

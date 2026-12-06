@@ -1,12 +1,12 @@
 .plan {
-    padding: 3rem 1rem;
+  padding: 3rem 1rem;
 }
 
 .plan h1 {
-    margin-bottom: 2rem;
-    text-transform: capitalize;
+  margin-bottom: 2rem;
+  text-transform: capitalize;
 }
 
 .plan h1 span {
-    color: var(--color-tomato-3);
+  color: var(--color-tomato-3);
 }

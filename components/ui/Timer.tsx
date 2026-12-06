@@ -2,42 +2,41 @@ import React from "react";
 import styles from "./Timer.module.css";
 
 type ITimer = {
-    pause: number,
-    handleCloseTimerModal: () => void
-}
+  pause: number;
+  handleCloseTimerModal: () => void;
+};
 
-const Timer = ({ pause, handleCloseTimerModal }: ITimer ) => {
-    const [remaining, setRemaining] = React.useState(pause);
+const Timer = ({ pause, handleCloseTimerModal }: ITimer) => {
+  const [remaining, setRemaining] = React.useState(pause);
 
-    React.useEffect(() => {
-        const timer = () => {
-            let pauseTime = pause;
-            
-            setRemaining((time) => {
-                if (time > 0) return time - 1;
+  React.useEffect(() => {
+    const timer = () => {
+      let pauseTime = pause;
 
-                else {
-                    pauseTime = 0;
-                    return 0;
-                }
-            });
-
-            if (pauseTime === 0) {
-                handleCloseTimerModal();
-                clearInterval(downloadTimer);
-            }
+      setRemaining(time => {
+        if (time > 0) return time - 1;
+        else {
+          pauseTime = 0;
+          return 0;
         }
+      });
 
-        const downloadTimer = setInterval(timer, 1000);
+      if (pauseTime === 0) {
+        handleCloseTimerModal();
+        clearInterval(downloadTimer);
+      }
+    };
 
-        return () => clearInterval(downloadTimer);
-    }, [pause, handleCloseTimerModal]);
+    const downloadTimer = setInterval(timer, 1000);
 
-    return (
-        <div className={styles.timer}>
-            <p>{remaining}</p>
-        </div>
-    )
-}
+    return () => clearInterval(downloadTimer);
+  }, [pause, handleCloseTimerModal]);
 
-export default Timer
+  return (
+    <div className={styles.timer}>
+      <p>{remaining}</p>
+    </div>
+  );
+};
+
+export default Timer;

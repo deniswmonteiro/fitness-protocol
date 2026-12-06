@@ -8,77 +8,88 @@ import LinkComponent from "../forms/LinkComponent";
 import styles from "./RegisterProfile.module.css";
 
 const RegisterProfile = () => {
-    const name = useForm({ type: "name", min: 2 });
-    const gender = useForm({ type: "gender" });
-    const weight = useForm({ type: "weight" });
-    const height = useForm({ type: "height" });
-    const [valid, setValid] = React.useState(false);
-    const [fillProgressBar, setFillProgressBar] = React.useState(0);
+  const name = useForm({ type: "name", min: 2 });
+  const gender = useForm({ type: "gender" });
+  const weight = useForm({ type: "weight" });
+  const height = useForm({ type: "height" });
+  const [valid, setValid] = React.useState(false);
+  const [fillProgressBar, setFillProgressBar] = React.useState(0);
 
-    /** Validate fields and enable/disable link button */
-    React.useEffect(() => {
-        if (name.value !== "" && gender.value !== "" && weight.value !== "" && height.value !== "") {
-            if (name.validate() && gender.validate() && weight.validate() && height.validate()) {
-                setFillProgressBar(50);
-                setValid(true);
-            }
-        }
+  /** Validate fields and enable/disable link button */
+  React.useEffect(() => {
+    if (name.value !== "" && gender.value !== "" && weight.value !== "" && height.value !== "") {
+      if (name.validate() && gender.validate() && weight.validate() && height.validate()) {
+        setFillProgressBar(50);
+        setValid(true);
+      }
+    } else setValid(false);
+  }, [name, gender, weight, height]);
 
-        else setValid(false);
-    }, [name, gender, weight, height]);
-    
-    return (
-        <>
-            <Header backNavigation={true} pathname="/" />
+  return (
+    <>
+      <Header
+        backNavigation={true}
+        pathname="/"
+      />
 
-            <section className={`container animeLeft ${styles.registerProfile}`}>
-                <ProgressBarComponent now={fillProgressBar} />
+      <section className={`container animeLeft ${styles.registerProfile}`}>
+        <ProgressBarComponent now={fillProgressBar} />
 
-                <h1 className="title-2">Adicionar os seus dados de perfil:</h1>
+        <h1 className="title-2">Adicionar os seus dados de perfil:</h1>
 
-                <form>
-                    {/* Name */}
-                    <InputComponent label="Nome" type="text"
-                        id="name"
-                        {...name} />
+        <form>
+          {/* Name */}
+          <InputComponent
+            label="Nome"
+            type="text"
+            id="name"
+            {...name}
+          />
 
-                    {/* Gender */}
-                    <SelectComponent label="Sexo"
-                        id="gender"
-                        options={["Selecione o sexo", "Masculino", "Feminino"]}
-                        {...gender} />
+          {/* Gender */}
+          <SelectComponent
+            label="Sexo"
+            id="gender"
+            options={["Selecione o sexo", "Masculino", "Feminino"]}
+            {...gender}
+          />
 
-                    {/* Weight */}
-                    <InputComponent inputGroup={true}
-                        inputGroupText="kg"
-                        label="Peso"
-                        type="text"
-                        id="weight"
-                        {...weight} />
+          {/* Weight */}
+          <InputComponent
+            inputGroup={true}
+            inputGroupText="kg"
+            label="Peso"
+            type="text"
+            id="weight"
+            {...weight}
+          />
 
-                    {/* Height */}
-                    <InputComponent inputGroup={true}
-                        inputGroupText="cm"
-                        label="Altura"
-                        type="text"
-                        id="height"
-                        {...height} />
-                </form>
+          {/* Height */}
+          <InputComponent
+            inputGroup={true}
+            inputGroupText="cm"
+            label="Altura"
+            type="text"
+            id="height"
+            {...height}
+          />
+        </form>
 
-                <LinkComponent href="/cadastro/criar-conta"
-                    type="success"
-                    query={{
-                        name: name.value,
-                        gender: gender.value,
-                        weight: weight.value,
-                        height: height.value
-                    }}
-                    disabled={!valid}>
-                    Próximo
-                </LinkComponent>
-            </section>
-        </>
-    )
-}
+        <LinkComponent
+          href="/cadastro/criar-conta"
+          type="success"
+          query={{
+            name: name.value,
+            gender: gender.value,
+            weight: weight.value,
+            height: height.value,
+          }}
+          disabled={!valid}>
+          Próximo
+        </LinkComponent>
+      </section>
+    </>
+  );
+};
 
-export default RegisterProfile
+export default RegisterProfile;

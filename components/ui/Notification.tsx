@@ -3,31 +3,32 @@ import { useNotification } from "@/store/NotificationContext";
 import Alert from "react-bootstrap/Alert";
 import styles from "./Notification.module.css";
 
-const Notification = ({ message, status }: { message: string, status: string }) => {
-    const { hideNotification } = useNotification();
+const Notification = ({ message, status }: { message: string; status: string }) => {
+  const { hideNotification } = useNotification();
 
-    let statusClass = "";
-    
-    switch (status) {
-        case "success":
-            statusClass = styles.success;
-            break;
+  let statusClass = "";
 
-        case "error":
-            statusClass = styles.error;
-            break;
+  switch (status) {
+    case "success":
+      statusClass = styles.success;
+      break;
 
-        default:
-            statusClass = "";
-            break;
-    }
+    case "error":
+      statusClass = styles.error;
+      break;
 
-    return (
-        <Alert className={`${styles.notification} ${statusClass}`}
-            onClick={hideNotification}>
-            <p>{message}</p>
-        </Alert>
-    )
-}
+    default:
+      statusClass = "";
+      break;
+  }
 
-export default Notification
+  return (
+    <Alert
+      className={`${styles.notification} ${statusClass}`}
+      onClick={hideNotification}>
+      <p>{message}</p>
+    </Alert>
+  );
+};
+
+export default Notification;

@@ -4,25 +4,27 @@ import HomeIcon from "../icons/home-icon";
 import styles from "./HomeVisitor.module.css";
 
 const HomeVisitor = () => {
-    return (
-        <section className={`container animeLeft ${styles.home}`}>
-            <HomeIcon />
-            
-            <h1>Fitness Protocol</h1>
+  return (
+    <section className={`container animeLeft ${styles.home}`}>
+      <HomeIcon />
 
-            <div className={styles.actions}>
-                <LinkComponent href="/cadastro/dados-perfil"
-                    type="success">
-                    Cadastrar-se
-                </LinkComponent>
+      <h1>Fitness Protocol</h1>
 
-                <LinkComponent href="/login"
-                    type="secondary">
-                    Já tenho uma conta
-                </LinkComponent>
-            </div>
-        </section>
-    )
-}
+      <div className={styles.actions}>
+        <LinkComponent
+          href="/cadastro/dados-perfil"
+          type="success">
+          Cadastrar-se
+        </LinkComponent>
 
-export default HomeVisitor
+        <LinkComponent
+          href="/login"
+          type="secondary">
+          Já tenho uma conta
+        </LinkComponent>
+      </div>
+    </section>
+  );
+};
+
+export default HomeVisitor;

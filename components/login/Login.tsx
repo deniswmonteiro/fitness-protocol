@@ -10,73 +10,87 @@ import Spinner from "react-bootstrap/Spinner";
 import styles from "./Login.module.css";
 
 const Login = () => {
-    const email = useForm({ type: "email" });
-    const password = useForm({ type: "password" });
-    const [loading, setLoading] = React.useState(false);
-    const router = useRouter();
-    const { showNotification } = useNotification();
+  const email = useForm({ type: "email" });
+  const password = useForm({ type: "password" });
+  const [loading, setLoading] = React.useState(false);
+  const router = useRouter();
+  const { showNotification } = useNotification();
 
-    const handleLoginFormSubmit: React.FormEventHandler<HTMLFormElement> = async (event) => {
-        event.preventDefault();
+  const handleLoginFormSubmit: React.FormEventHandler<HTMLFormElement> = async event => {
+    event.preventDefault();
 
-        if (email.validate() && password.validate()) {
-            setLoading(true);
-            
-            const response = await signIn("credentials", {
-                redirect: false,
-                email: email.value,
-                password: password.value
-            }) as SignInResponse;
+    if (email.validate() && password.validate()) {
+      setLoading(true);
 
-            if (response.ok) router.replace("/");
-            
-            else {
-                showNotification({
-                    message: response.error as string,
-                    status: "error"
-                });
+      const response = (await signIn("credentials", {
+        redirect: false,
+        email: email.value,
+        password: password.value,
+      })) as SignInResponse;
 
-                setLoading(false);
-            }
-        }
+      if (response.ok) router.replace("/");
+      else {
+        showNotification({
+          message: response.error as string,
+          status: "error",
+        });
+
+        setLoading(false);
+      }
     }
+  };
 
-    return (
-        <>
-            <Header backNavigation={true} pathname="/" />
+  return (
+    <>
+      <Header
+        backNavigation={true}
+        pathname="/"
+      />
 
-            <section className={`container animeLeft ${styles.login}`}>
-                <h1 className="title-2">Entre com seu e-mail e senha:</h1>
+      <section className={`container animeLeft ${styles.login}`}>
+        <h1 className="title-2">Entre com seu e-mail e senha:</h1>
 
-                <form onSubmit={handleLoginFormSubmit}>
-                    {/* Email */}
-                    <InputComponent label="Email" type="email"
-                        id="email"
-                        {...email} />
+        <form onSubmit={handleLoginFormSubmit}>
+          {/* Email */}
+          <InputComponent
+            label="Email"
+            type="email"
+            id="email"
+            {...email}
+          />
 
-                    {/* Password */}
-                    <InputComponent label="Senha" type="password"
-                        id="password"
-                        {...password} />
+          {/* Password */}
+          <InputComponent
+            label="Senha"
+            type="password"
+            id="password"
+            {...password}
+          />
 
-                    <div className={styles.actions}>
-                        {loading ?
-                            (
-                                <ButtonComponent type="submit" style="success"
-                                    disabled>
-                                    <Spinner animation="border" variant="light" size="sm" />
-                                </ButtonComponent>
-                            ) : (
-                                <ButtonComponent type="submit" style="success">
-                                    Entrar
-                                </ButtonComponent>
-                            )
-                        }
-                    </div>
-                </form>
-            </section>
-        </>
-    )
-}
+          <div className={styles.actions}>
+            {loading ? (
+              <ButtonComponent
+                type="submit"
+                style="success"
+                disabled>
+                <Spinner
+                  animation="border"
+                  variant="light"
+                  size="sm"
+                />
+              </ButtonComponent>
+            ) : (
+              <ButtonComponent
+                type="submit"
+                style="success">
+                Entrar
+              </ButtonComponent>
+            )}
+          </div>
+        </form>
+      </section>
+    </>
+  );
+};
 
-export default Login
+export default Login;

@@ -1,84 +1,84 @@
 .exerciseGroupingBadge {
-    position: absolute;
-    right: 0;
-    top: 0;
-    text-transform: uppercase;
-    font-weight: 400;
-    background-color: var(--color-tomato-3) !important;
-    padding: .5rem;
-    border-top-left-radius: 0;
-    border-bottom-right-radius: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  text-transform: uppercase;
+  font-weight: 400;
+  background-color: var(--color-tomato-3) !important;
+  padding: 0.5rem;
+  border-top-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 .carouselBg {
-    width: 100%;
-    height: 32rem;
-    background-color: var(--color-black-3);
-    border-radius: .375rem;
+  width: 100%;
+  height: 32rem;
+  background-color: var(--color-black-3);
+  border-radius: 0.375rem;
 }
 
 .carouselContent {
-    padding: 1.5rem 1rem 1rem 1rem;
-    text-align: left;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
+  padding: 1.5rem 1rem 1rem 1rem;
+  text-align: left;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
 }
 
 .exerciseContent {
-    display: flex;
-    flex-direction: column;
-    min-height: 27.75rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 27.75rem;
 }
 
 .carouselContent h2 {
-    margin-bottom: 1rem;
+  margin-bottom: 1rem;
 }
 
 .exerciseInfo {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    padding: 1rem;
-    background: var(--color-black-1);
-    gap: 1rem;
-    margin-bottom: 2rem;
-    margin-left: -1rem;
-    margin-right: -1rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 1rem;
+  background: var(--color-black-1);
+  gap: 1rem;
+  margin-bottom: 2rem;
+  margin-left: -1rem;
+  margin-right: -1rem;
 }
 
 .exerciseInfo p {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 .exerciseInfo span {
-    font-weight: 700;
-    color: var(--color-tomato-2);
+  font-weight: 700;
+  color: var(--color-tomato-2);
 }
 
 .exerciseDetails {
-    margin-top: 1rem;
+  margin-top: 1rem;
 }
 
 .exerciseDetails p {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    font-size: .875rem;
-    font-weight: 700;
-    color: var(--color-grey-2);
-    text-transform: uppercase;
-    margin-bottom: .25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-grey-2);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
 }
 
 .exerciseDetails ul li {
-    display: flex;
-    gap: .875rem;
-    margin-bottom: .875rem !important;
+  display: flex;
+  gap: 0.875rem;
+  margin-bottom: 0.875rem !important;
 }
 
 .exerciseFooter {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }

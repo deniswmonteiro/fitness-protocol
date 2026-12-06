@@ -2,15 +2,18 @@ import Head from "next/head";
 import RegisterAccount from "@/components/register/RegisterAccount";
 
 const RegisterAccountPage = () => {
-    return (
-        <>
-            <Head>
-                <meta name="description" content="Crie a sua conta" />
-                <title>Fitness Protocol &bull; Cria a sua conta</title>
-            </Head>
-            <RegisterAccount />
-        </>
-    )
-}
+  return (
+    <>
+      <Head>
+        <meta
+          name="description"
+          content="Crie a sua conta"
+        />
+        <title>Fitness Protocol &bull; Cria a sua conta</title>
+      </Head>
+      <RegisterAccount />
+    </>
+  );
+};
 
-export default RegisterAccountPage
+export default RegisterAccountPage;

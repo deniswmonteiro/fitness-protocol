@@ -2,43 +2,45 @@ import Button from "react-bootstrap/Button";
 import styles from "./ButtonComponent.module.css";
 
 type IButtonComponent = {
-    children: React.ReactNode,
-    type: "button" | "submit",
-    textType?: "text-success" | "text-danger"
-    style: "success" | "danger" | "text",
-    disabled?: boolean,
-    onClick?: () => void
-}
+  children: React.ReactNode;
+  type: "button" | "submit";
+  textType?: "text-success" | "text-danger";
+  style: "success" | "danger" | "text";
+  disabled?: boolean;
+  onClick?: () => void;
+};
 
 const ButtonComponent = ({ children, type, style, textType, ...props }: IButtonComponent) => {
-    let buttonClass;
+  let buttonClass;
 
-    switch (style) {
-        case "success":
-            buttonClass = styles.success;
-            break;
+  switch (style) {
+    case "success":
+      buttonClass = styles.success;
+      break;
 
-        case "danger":
-            buttonClass = styles.danger;
-            break;
+    case "danger":
+      buttonClass = styles.danger;
+      break;
 
-        case "text":
-            if (textType === "text-success") buttonClass = styles.textSuccess;
-            else if (textType === "text-danger") buttonClass = styles.textDanger;
-            else buttonClass = "";
-            break;
+    case "text":
+      if (textType === "text-success") buttonClass = styles.textSuccess;
+      else if (textType === "text-danger") buttonClass = styles.textDanger;
+      else buttonClass = "";
+      break;
 
-        default:
-            buttonClass = "";
-            break;
-    }
+    default:
+      buttonClass = "";
+      break;
+  }
 
-    return (
-        <Button type={type} className={`${styles.button} ${buttonClass}`}
-            {...props}>
-            {children}
-        </Button>
-    )
-}
+  return (
+    <Button
+      type={type}
+      className={`${styles.button} ${buttonClass}`}
+      {...props}>
+      {children}
+    </Button>
+  );
+};
 
-export default ButtonComponent
+export default ButtonComponent;
