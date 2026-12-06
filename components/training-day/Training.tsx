@@ -3,7 +3,7 @@ import { signOut, useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import Header from "../layout/Header";
 import TrainingDayCard from "./TrainingDayCard/TrainingDayCard";
-import { findPlanBySlug } from "@/helpers/plan-list";
+import { findPlanBySlug, formatPlanTitle } from "@/helpers/plan-list";
 import styles from "./Training.module.css";
 
 type ITraining = {
@@ -17,7 +17,7 @@ type ITraining = {
 const Training = ({ plan, planId, week, weekId, trainingDays }: ITraining) => {
   const { data: session } = useSession();
   const router = useRouter();
-  const planTitle = (planId && findPlanBySlug(planId)) || planId.replace(/-/g, " ");
+  const planTitle = formatPlanTitle((planId && findPlanBySlug(planId)) || planId.replace(/-/g, " "));
   const [firstWord, ...restWords] = planTitle.split(" ");
 
   React.useEffect(() => {
