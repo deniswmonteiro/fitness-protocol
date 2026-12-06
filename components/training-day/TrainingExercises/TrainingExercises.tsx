@@ -44,7 +44,7 @@ const TrainingExercises = ({ training }: { training: IData }) => {
         interval={null}>
         {Object.entries(training.exercises).map(exercise => (
           <Carousel.Item key={exercise[0]}>
-            {exercise[1]["grouping"] !== "null" && <Badge className={styles.exerciseGroupingBadge}>{exercise[1]["grouping"]}</Badge>}
+            {exercise[1]["grouping"] && exercise[1]["grouping"] !== "null" && <Badge className={styles.exerciseGroupingBadge}>{exercise[1]["grouping"]}</Badge>}
 
             <div className={styles.carouselBg}></div>
 
