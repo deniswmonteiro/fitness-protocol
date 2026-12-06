@@ -1,6 +1,6 @@
 import React from "react";
 import { GetStaticProps } from "next";
-import trainingPlans from "@/helpers/plan-list";
+import trainingPlans, { findPlanBySlug, toPlanSlug } from "@/helpers/plan-list";
 import TrainingDay from "@/components/training-day/TrainingDay";
 
 type IData = {
@@ -69,13 +69,6 @@ export const getStaticProps: GetStaticProps = async context => {
     };
     const trainingDays = planDaysRes.days;
 
-    const planName = plan
-      .split("-")
-      .map(planNameItem => {
-        return planNameItem.substring(0, 1).toUpperCase() + planNameItem.substring(1);
-      })
-      .join(" ");
-
     const weekName = week
       .split("-")
       .map(weekNameItem => {
@@ -85,7 +78,7 @@ export const getStaticProps: GetStaticProps = async context => {
 
     const dayName = day.substring(0, 1).toUpperCase() + day.substring(1);
 
-    const planExists = trainingPlans.find(trainingPlan => planName === trainingPlan);
+    const planExists = findPlanBySlug(plan);
     const weekExists = trainingWeeks.find(trainingWeek => weekName === trainingWeek);
     const dayExists = trainingDays.find(trainingDay => dayName === trainingDay);
 
@@ -143,7 +136,7 @@ export async function getStaticPaths() {
   const paths = [];
 
   for (let i = 0; i < trainingPlans.length; i++) {
-    const plan = trainingPlans[i].replace(" ", "-").toLowerCase();
+    const plan = toPlanSlug(trainingPlans[i]);
 
     // Getting Plan Days from database
     const planDaysReq = await fetch(`${process.env.NEXTAUTH_URL}/api/plan-days/?plan=${plan}`);

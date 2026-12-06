@@ -3,6 +3,7 @@ import { signOut, useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import Header from "../layout/Header";
 import TrainingDayCard from "./TrainingDayCard/TrainingDayCard";
+import { findPlanBySlug } from "@/helpers/plan-list";
 import styles from "./Training.module.css";
 
 type ITraining = {
@@ -16,6 +17,8 @@ type ITraining = {
 const Training = ({ plan, planId, week, weekId, trainingDays }: ITraining) => {
   const { data: session } = useSession();
   const router = useRouter();
+  const planTitle = (planId && findPlanBySlug(planId)) || planId.replace(/-/g, " ");
+  const [firstWord, ...restWords] = planTitle.split(" ");
 
   React.useEffect(() => {
     /** User logout if session is null */
@@ -68,7 +71,7 @@ const Training = ({ plan, planId, week, weekId, trainingDays }: ITraining) => {
 
           <section className={`container animeLeft ${styles.training}`}>
             <h1 className="title-1">
-              <span>{planId.split("-")[0]}</span> {planId.split("-")[1]}
+              <span>{firstWord}</span> {restWords.join(" ")}
             </h1>
 
             <h2 className="title-2">{weekId.replace("-", " ")}</h2>

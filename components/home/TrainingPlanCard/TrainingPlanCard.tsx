@@ -2,15 +2,13 @@ import React from "react";
 import Link from "next/link";
 import { Card, Spinner } from "react-bootstrap";
 import ArrowRightIcon from "@/components/icons/arrow-right-icon";
+import { toPlanSlug } from "@/helpers/plan-list";
 import styles from "./TrainingPlanCard.module.css";
 
 const TrainingPlanCard = ({ plan }: { plan: string }) => {
-  const [planSlug, setPlanSlug] = React.useState("");
   const [loading, setLoading] = React.useState(false);
-
-  React.useEffect(() => {
-    setPlanSlug(plan.replace(" ", "-").toLowerCase());
-  }, [plan]);
+  const planSlug = toPlanSlug(plan);
+  const [firstWord, ...restWords] = plan.split(" ");
 
   return (
     <div className={styles.trainingPlanCard}>
@@ -20,7 +18,7 @@ const TrainingPlanCard = ({ plan }: { plan: string }) => {
         <Card className={styles.card}>
           <Card.Body className={styles.cardContent}>
             <p>
-              <span>{plan.split(" ")[0]}</span> {plan.split(" ")[1]}
+              <span>{firstWord}</span> {restWords.join(" ")}
             </p>
 
             {loading ? (

@@ -1,6 +1,6 @@
 import React from "react";
 import { useRouter } from "next/router";
-import trainingPlans from "@/helpers/plan-list";
+import { findPlanBySlug } from "@/helpers/plan-list";
 import Training from "@/components/training-day/Training";
 import { GetServerSideProps } from "next";
 import { getServerSession } from "next-auth";
@@ -16,21 +16,18 @@ type ISession = {
 };
 
 const TrainingPage = ({ trainingWeeks, trainingDays }: { trainingWeeks: string[]; trainingDays: string[] }) => {
-  const [plan, setPlan] = React.useState(false);
   const [week, setWeek] = React.useState(false);
   const router = useRouter();
   const weekId = router.query.semanaId as string;
   const planId = router.query.planoId as string;
+  const plan = Boolean(planId && findPlanBySlug(planId));
 
   React.useEffect(() => {
-    trainingPlans.find(planName => {
-      if (planName.replace(" ", "-").toLowerCase() === planId) setPlan(true);
-    });
-
-    trainingWeeks.find(weekDay => {
-      if (weekDay.replace(" ", "-").toLowerCase() === weekId) setWeek(true);
-    });
-  }, [planId, weekId, trainingWeeks]);
+    if (trainingWeeks) {
+      const foundWeek = trainingWeeks.find(weekDay => weekDay.replace(" ", "-").toLowerCase() === weekId);
+      setWeek(Boolean(foundWeek));
+    }
+  }, [weekId, trainingWeeks]);
 
   return (
     <Training
@@ -57,13 +54,7 @@ export const getServerSideProps: GetServerSideProps = async context => {
       },
     };
   } else {
-    const planName = plan
-      .split("-")
-      .map(planNameItem => {
-        return planNameItem.substring(0, 1).toUpperCase() + planNameItem.substring(1);
-      })
-      .join(" ");
-    const planExists = trainingPlans.find(trainingPlan => planName === trainingPlan);
+    const planExists = findPlanBySlug(plan);
 
     if (planExists) {
       // Getting Plan Weeks from database
